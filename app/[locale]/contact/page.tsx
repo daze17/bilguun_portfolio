@@ -46,7 +46,7 @@ const ContactPage: React.Page = async () => {
             </span>
             <span className="flex flex-col">
               <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                GitHub
+                {t("contact.github")}
               </span>
               <span className="text-xs text-neutral-600 dark:text-neutral-400">
                 @daze17
@@ -75,10 +75,10 @@ const ContactPage: React.Page = async () => {
             </span>
             <span className="flex flex-col">
               <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                Email
+                {t("contact.email")}
               </span>
               <span className="text-xs text-neutral-600 dark:text-neutral-400">
-                Use the form
+                {t("contact.email_hint")}
               </span>
             </span>
           </Link>

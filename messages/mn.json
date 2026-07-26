@@ -1,9 +1,9 @@
 {
   "about": {
     "title": "миний тухай.",
-    "my_name": "My name is Bilguun",
-    "me_description": "I was born in Mongolia and studied in a math-focused class during high school. I studied Information Systems at the National University of Mongolia. My interest in tech started early — back in middle school. Now, with almost 4 years of experience as a full-stack developer based in Ulaanbaatar, I enjoy turning complex problems into simple and easy-to-use solutions.",
-    "more": "more."
+    "my_name": "Намайг Билгүүн гэдэг",
+    "me_description": "Би Монгол улсад төрсөн бөгөөд ахлах сургуульдаа математикийн гүнзгийрүүлсэн ангид суралцсан. Монгол Улсын Үндэсний Их Сургуульд Мэдээллийн систем чиглэлээр суралцсан. Технологид сонирхол маань эрт буюу дунд сургуулийн үед эхэлсэн. Одоо Улаанбаатарт суурьшсан, бараг 6 жилийн full-stack хөгжүүлэгчийн туршлагатай төвөгтэй асуудлуудыг энгийн бөгөөд ашиглахад хялбар шийдэлд хувиргах дуртай.",
+    "more": "дэлгэрэнгүй."
   },
   "contact_form": {
     "message_sent": "Мессеж илгээгдлээ!",
@@ -28,21 +28,24 @@
     "contact": "холбоо барих"
   },
   "home": {
-    "pre_title": "Hi. I'm",
+    "pre_title": "Сайн уу. Би",
     "name": "Bilguun",
-    "slogan": "I thrive on"
+    "slogan": "Би дуртай"
   },
   "album": {
-    "title": "Зургууд"
+    "title": "зургууд."
   },
   "blog": {
-    "title": "Блогууд"
+    "title": "блогууд."
   },
   "contact": {
-    "title": "Холбоо барих"
+    "title": "холбоо барих.",
+    "github": "GitHub",
+    "email": "Имэйл",
+    "email_hint": "Формоор холбогдоно уу"
   },
   "work": {
-    "title": "Ажилууд"
+    "title": "ажлууд."
   },
   "validation": {
     "atleast_2_characters": "Нэр дор хаяж 2 тэмдэгтээс дээш байх ёстой.",

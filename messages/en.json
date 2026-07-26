@@ -33,16 +33,19 @@
     "slogan": "I thrive on"
   },
   "album": {
-    "title": "Album"
+    "title": "album."
   },
   "blog": {
-    "title": "Blogs"
+    "title": "blog."
   },
   "contact": {
-    "title": "Contact"
+    "title": "contact.",
+    "github": "GitHub",
+    "email": "Email",
+    "email_hint": "Use the form"
   },
   "work": {
-    "title": "Works"
+    "title": "work."
   },
   "validation": {
     "atleast_2_characters": "Name must be at least 2 characters.",
