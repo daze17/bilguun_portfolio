@@ -23,7 +23,12 @@ const WorkSection: React.FC<{ locale: string }> = async ({ locale }) => {
         showAllLabel={t("list.show_all")}
         showLessLabel={t("list.show_less")}
         items={works.map((post) => (
-          <WorksCard post={post} key={post.slug} />
+          <WorksCard
+            post={post}
+            key={post.slug}
+            liveLabel={t("work.live")}
+            codeLabel={t("work.code")}
+          />
         ))}
       />
     </section>

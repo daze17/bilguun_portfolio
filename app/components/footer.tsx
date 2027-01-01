@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils";
 
+import { site } from "../site_config";
 import { ArrowIcon } from "./arrow_icon";
 import { AsciiArt } from "./ascii_art";
 
@@ -32,7 +33,7 @@ const Footer: React.FC = async () => {
             className="flex items-center transition-all hover:text-neutral-800 dark:hover:text-neutral-100"
             rel="noopener noreferrer"
             target="_blank"
-            href="https://github.com/daze17"
+            href={site.github.url}
           >
             <ArrowIcon />
             <p className="ml-2 h-7">github</p>

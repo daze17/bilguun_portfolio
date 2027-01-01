@@ -92,10 +92,16 @@
     "title": "お問い合わせ。",
     "github": "GitHub",
     "email": "メール",
-    "email_hint": "フォームをご利用ください"
+    "email_hint": "フォームをご利用ください",
+    "linkedin": "LinkedIn",
+    "linkedin_hint": "つながる",
+    "cv": "履歴書",
+    "cv_hint": "PDFをダウンロード"
   },
   "work": {
-    "title": "実績。"
+    "title": "実績。",
+    "live": "サイトを見る",
+    "code": "ソースコード"
   },
   "validation": {
     "atleast_2_characters": "お名前は2文字以上で入力してください。",
@@ -131,11 +137,12 @@
     "system": "システム"
   },
   "meta": {
-    "title": "Bilguun | ポートフォリオ",
-    "description": "私のポートフォリオです。",
+    "title": "Bilguun — フルスタック開発者",
+    "description": "Bilguun、ウランバートルを拠点とするフルスタック開発者。Next.js、NestJS、TypeScript、PostgreSQL。",
     "work_title": "実績",
     "work_description": "これまでの実績をご覧ください。",
     "blog_title": "ブログ",
-    "blog_description": "ブログをお読みください。"
+    "blog_description": "ブログをお読みください。",
+    "tagline": "フルスタック開発者 · ウランバートル"
   }
 }

@@ -31,7 +31,12 @@ const WorksPage: React.Page = async ({ params }) => {
             return 1;
           })
           .map((post) => (
-            <WorksCard post={post} key={post.slug} />
+            <WorksCard
+            post={post}
+            key={post.slug}
+            liveLabel={t("work.live")}
+            codeLabel={t("work.code")}
+          />
           ))}
       </div>
     </section>

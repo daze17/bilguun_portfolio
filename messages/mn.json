@@ -92,10 +92,16 @@
     "title": "холбоо барих.",
     "github": "GitHub",
     "email": "Имэйл",
-    "email_hint": "Доорх формоор бичээрэй"
+    "email_hint": "Доорх формоор бичээрэй",
+    "linkedin": "LinkedIn",
+    "linkedin_hint": "Холбогдоорой",
+    "cv": "CV",
+    "cv_hint": "PDF татах"
   },
   "work": {
-    "title": "ажлууд."
+    "title": "ажлууд.",
+    "live": "сайт үзэх",
+    "code": "эх код"
   },
   "validation": {
     "atleast_2_characters": "Нэрээ дор хаяж 2 үсгээр бичээрэй.",
@@ -131,11 +137,12 @@
     "system": "Системийнх"
   },
   "meta": {
-    "title": "Bilguun | Портфолио",
-    "description": "Билгүүний портфолио.",
+    "title": "Bilguun — Full-stack хөгжүүлэгч",
+    "description": "Билгүүн, Улаанбаатарт ажилладаг full-stack хөгжүүлэгч. Next.js, NestJS, TypeScript, PostgreSQL.",
     "work_title": "Ажил",
     "work_description": "Миний хийсэн ажлууд.",
     "blog_title": "Блог",
-    "blog_description": "Миний бичсэн блогууд."
+    "blog_description": "Миний бичсэн блогууд.",
+    "tagline": "Full-stack хөгжүүлэгч · Улаанбаатар"
   }
 }

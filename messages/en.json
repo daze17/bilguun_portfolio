@@ -92,10 +92,16 @@
     "title": "contact.",
     "github": "GitHub",
     "email": "Email",
-    "email_hint": "Use the form"
+    "email_hint": "Use the form",
+    "linkedin": "LinkedIn",
+    "linkedin_hint": "Connect with me",
+    "cv": "CV",
+    "cv_hint": "Download PDF"
   },
   "work": {
-    "title": "work."
+    "title": "work.",
+    "live": "live site",
+    "code": "source code"
   },
   "validation": {
     "atleast_2_characters": "Name must be at least 2 characters.",
@@ -131,11 +137,12 @@
     "system": "System"
   },
   "meta": {
-    "title": "Bilguun | Portfolio",
-    "description": "This is my portfolio.",
+    "title": "Bilguun — Full-stack Developer",
+    "description": "Bilguun, a full-stack developer in Ulaanbaatar. Next.js, NestJS, TypeScript, PostgreSQL.",
     "work_title": "Work",
     "work_description": "See my works.",
     "blog_title": "Blog",
-    "blog_description": "Read my blog."
+    "blog_description": "Read my blog.",
+    "tagline": "Full-stack developer · Ulaanbaatar"
   }
 }

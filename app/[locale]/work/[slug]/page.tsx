@@ -1,7 +1,7 @@
 import { baseUrl } from "app/sitemap";
 import { formatDate } from "app/utils";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { CatScene } from "@/components/cat_scene";
 import { CustomMDX } from "@/components/mdx";
@@ -61,6 +61,7 @@ export const generateMetadata = async ({ params }) => {
 const WorkDetail: React.Page<{ slug: string }> = async ({ params }) => {
   const { slug, locale } = await params;
   const post = getWorkPosts(locale).find((post) => post.slug === slug);
+  const t = await getTranslations("work");
 
   if (!post) {
     notFound();
@@ -103,10 +104,26 @@ const WorkDetail: React.Page<{ slug: string }> = async ({ params }) => {
             </div>
 
             <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-              <div className="grid grid-cols-1 gap-y-6 gap-x-8 text-base font-semibold leading-7 text-white sm:grid-cols-2 md:flex lg:gap-x-10">
-                {/*TODO link */}
+              <div className="flex flex-wrap justify-center gap-3 text-white">
                 {post.metadata.url && (
-                  <Link href={post.metadata.url}>{post.metadata.url}</Link>
+                  <a
+                    href={post.metadata.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md border border-white/30 px-4 py-1.5 text-sm font-medium transition-colors hover:bg-white hover:text-black"
+                  >
+                    {t("live")} ↗
+                  </a>
+                )}
+                {post.metadata.repo && (
+                  <a
+                    href={post.metadata.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md border border-white/30 px-4 py-1.5 text-sm font-medium transition-colors hover:bg-white hover:text-black"
+                  >
+                    {t("code")} ↗
+                  </a>
                 )}
               </div>
             </div>

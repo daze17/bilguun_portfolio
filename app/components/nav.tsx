@@ -9,6 +9,7 @@ import { FaGithub } from "react-icons/fa";
 import { cn } from "@/utils";
 
 import { usePathname } from "../../i18n/routing";
+import { site } from "../site_config";
 import { DarkModeToggle } from "./dark_mode_toggle";
 import { LanguageSwitcher } from "./language_switcher";
 import { Sidebar } from "./sidebar";
@@ -50,7 +51,7 @@ const ContactLinks: React.FC<{ githubLabel: string }> = ({ githubLabel }) => (
   <>
     <Button variant="ghost" size="icon" asChild>
       <a
-        href="https://github.com/daze17"
+        href={site.github.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={githubLabel}

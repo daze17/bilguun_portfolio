@@ -38,21 +38,30 @@ const ptMono = PT_Mono({
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations("meta");
   const locale = await getLocale();
+  // The picture shown when the link is shared (drawn by app/og/route.tsx)
+  const preview = `/og?subtitle=${encodeURIComponent(t("tagline"))}`;
 
   return {
     metadataBase: new URL(baseUrl),
     title: {
       default: t("title"),
-      template: `%s ${t("title")}`,
+      template: "%s | Bilguun",
     },
     description: t("description"),
     openGraph: {
       title: t("title"),
       description: t("description"),
       url: baseUrl,
-      siteName: t("title"),
+      siteName: "Bilguun",
       locale,
       type: "website",
+      images: [{ url: preview, width: 1200, height: 630, alt: t("title") }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+      images: [preview],
     },
     robots: {
       index: true,
