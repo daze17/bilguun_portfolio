@@ -19,7 +19,7 @@ export type Locales = (typeof locales)[number];
 
 export const localeNames: { code: Locales; isoCode: string; name: string }[] = [
   { code: "en", isoCode: "en", name: "English" },
-  { code: "mn", isoCode: "mn", name: "Mongolian" },
+  { code: "mn", isoCode: "mn", name: "Монгол" },
   { code: "ja", isoCode: "ja", name: "日本語" },
 ];
 export const defaultLocale = "en";

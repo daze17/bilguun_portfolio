@@ -19,14 +19,14 @@ const AboutContent: React.FC = async () => {
         <div className="relative h-[420px] md:h-[500px]">
           <Image
             src={"/bilguun_pfp.jpg"}
-            alt={"my-image"}
+            alt={t("about.photo_alt")}
             width={280}
             height={350}
             className="absolute top-8 left-0 rounded-lg object-cover shadow-xl -rotate-6 hover:rotate-0 hover:scale-105 transition-all duration-300 z-10"
           />
           <Image
             src={"/hiking_2.jpeg"}
-            alt={"hiking"}
+            alt={t("about.hiking_alt")}
             width={280}
             height={350}
             className="absolute top-0 right-0 md:left-52 rounded-lg object-cover shadow-xl rotate-6 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300"
@@ -36,10 +36,7 @@ const AboutContent: React.FC = async () => {
         <div className="flex flex-col justify-center h-full">
           <SubTitle>{t("about.my_name")}</SubTitle>
           <p>{t("about.me_description")}</p>
-          <p>
-            Outside of coding, I love traveling, hiking, experimenting in the
-            kitchen, reading manga, watching anime and gaming.
-          </p>
+          <p>{t("about.hobbies")}</p>
         </div>
       </div>
       <ExperienceSection />

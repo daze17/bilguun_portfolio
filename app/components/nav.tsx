@@ -32,10 +32,13 @@ const useHref = () => {
   };
 };
 
-const Wordmark: React.FC<{ href: string }> = ({ href }) => (
+const Wordmark: React.FC<{ href: string; label: string }> = ({
+  href,
+  label,
+}) => (
   <Link
     href={href}
-    aria-label="Bilguun, home"
+    aria-label={label}
     className="font-display text-2xl tracking-tighter py-2 transition-opacity hover:opacity-60"
   >
     bilguun<span className="text-signal">.</span>
@@ -43,20 +46,24 @@ const Wordmark: React.FC<{ href: string }> = ({ href }) => (
 );
 
 // Ways to reach me, shown as icons next to the language and theme buttons.
-const ContactLinks: React.FC<{ contactHref: string }> = ({ contactHref }) => (
+const ContactLinks: React.FC<{
+  contactHref: string;
+  githubLabel: string;
+  emailLabel: string;
+}> = ({ contactHref, githubLabel, emailLabel }) => (
   <>
     <Button variant="ghost" size="icon" asChild>
       <a
         href="https://github.com/daze17"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="GitHub, @daze17"
+        aria-label={githubLabel}
       >
         <FaGithub className="h-[1.2rem] w-[1.2rem]" />
       </a>
     </Button>
     <Button variant="ghost" size="icon" asChild>
-      <Link href={contactHref} aria-label="Email me through the contact form">
+      <Link href={contactHref} aria-label={emailLabel}>
         <Mail className="h-[1.2rem] w-[1.2rem]" />
       </Link>
     </Button>
@@ -126,8 +133,8 @@ export const Navbar: React.FC = () => {
           "px-[clamp(20px,5vw,72px)] py-1",
         )}
       >
-        <Wordmark href={href("/")} />
-        <nav aria-label="Main" className="flex flex-wrap gap-x-7 text-[15px]">
+        <Wordmark href={href("/")} label={t("navbar.home_label")} />
+        <nav aria-label={t("navbar.menu_label")} className="flex flex-wrap gap-x-7 text-[15px]">
           {Object.entries(navItems).map(([path, item]) => {
             const active = path === activePath;
             return (
@@ -147,7 +154,11 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
         <div className="flex items-center">
-          <ContactLinks contactHref={href("/#contact")} />
+          <ContactLinks
+            contactHref={href("/#contact")}
+            githubLabel={t("navbar.github_label")}
+            emailLabel={t("navbar.email_label")}
+          />
           <LanguageSwitcher />
           <DarkModeToggle />
         </div>
@@ -159,15 +170,19 @@ export const Navbar: React.FC = () => {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Open menu"
+            aria-label={t("navbar.open_menu")}
             onClick={() => setIsSidebarOpen(true)}
           >
             <MenuIcon />
           </Button>
-          <Wordmark href={href("/")} />
+          <Wordmark href={href("/")} label={t("navbar.home_label")} />
         </div>
         <div className="flex items-center">
-          <ContactLinks contactHref={href("/#contact")} />
+          <ContactLinks
+            contactHref={href("/#contact")}
+            githubLabel={t("navbar.github_label")}
+            emailLabel={t("navbar.email_label")}
+          />
           <LanguageSwitcher />
           <DarkModeToggle />
         </div>
@@ -178,6 +193,7 @@ export const Navbar: React.FC = () => {
         onClose={() => setIsSidebarOpen(false)}
         navItems={navItems}
         activePath={activePath}
+        closeLabel={t("navbar.close_menu")}
       />
     </header>
   );

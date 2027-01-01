@@ -1,7 +1,7 @@
 import { baseUrl } from "app/sitemap";
 import { formatDate } from "app/utils";
 import { notFound } from "next/navigation";
-import readingDuration from "reading-duration";
+import { getTranslations } from "next-intl/server";
 
 import { getBlogPosts } from "@/[locale]/blog/utils";
 import { CatScene } from "@/components/cat_scene";
@@ -63,8 +63,10 @@ const BlogDetail: React.Page<{ slug: string }> = async ({ params }) => {
   if (!post) {
     notFound();
   }
-  const readingTime = readingDuration(post.content, {
-    emoji: false,
+  const t = await getTranslations("blog");
+  // about 200 words a minute
+  const readingTime = t("min_read", {
+    minutes: Math.max(1, Math.ceil(post.content.split(/\s+/).length / 200)),
   });
 
   return (
@@ -112,7 +114,7 @@ const BlogDetail: React.Page<{ slug: string }> = async ({ params }) => {
       <div className="section-panel !max-w-4xl px-4 py-6 md:!px-10 md:py-8">
         <div className="flex justify-between items-center mt-2 text-sm">
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt)}
+            {formatDate(post.metadata.publishedAt, false, locale)}
             {" · "}
             {readingTime}
           </p>

@@ -1,9 +1,12 @@
+import { getTranslations } from "next-intl/server";
+
 import { cn } from "@/utils";
 
 import { ArrowIcon } from "./arrow_icon";
 import { AsciiArt } from "./ascii_art";
 
-const Footer: React.FC = () => {
+const Footer: React.FC = async () => {
+  const t = await getTranslations("footer");
   return (
     <footer className="mt-8 pb-6 flex-col w-full max-w-4xl flex items-center gap-2 lg:mx-auto">
       <AsciiArt name="monitors" />
@@ -37,7 +40,7 @@ const Footer: React.FC = () => {
         </li>
       </ul>
       <p className="text-neutral-600 dark:text-neutral-300">
-        Built by Bilguun © {new Date().getFullYear()}
+        {t("built_by")} © {new Date().getFullYear()}
       </p>
     </footer>
   );

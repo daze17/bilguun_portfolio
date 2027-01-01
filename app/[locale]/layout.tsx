@@ -7,7 +7,7 @@ import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 import { Special_Elite } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import Footer from "@/components/footer";
 import { Navbar } from "@/components/nav";
@@ -25,32 +25,37 @@ const specialElite = Special_Elite({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: {
-    default: "Bilguun | Portfolio",
-    template: "%s Bilguun | Portfolio",
-  },
-  description: "This is my portfolio.",
-  openGraph: {
-    title: "My Portfolio",
-    description: "This is my portfolio.",
-    url: baseUrl,
-    siteName: "My Portfolio",
-    locale: "en_US",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations("meta");
+  const locale = await getLocale();
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: t("title"),
+      template: `%s ${t("title")}`,
+    },
+    description: t("description"),
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      url: baseUrl,
+      siteName: t("title"),
+      locale,
+      type: "website",
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
+  };
 };
 
 const RootLayout: React.Layout = async ({ params, children }) => {

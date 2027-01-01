@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { FaAws, FaGhost } from "react-icons/fa";
 import {
   SiApple,
@@ -31,7 +32,7 @@ import { SectionTitle } from "@/components/section_title";
 import { cn } from "@/utils";
 
 const groupedSkills = {
-  Languages: [
+  languages: [
     { name: "HTML", icon: <SiHtml5 />, color: "#E34F26" },
     { name: "CSS", icon: <SiCss />, color: "#1572B6" },
     {
@@ -42,7 +43,7 @@ const groupedSkills = {
     { name: "TypeScript", icon: <SiTypescript />, color: "#3178C6" },
     { name: "Golang", icon: <SiGo />, color: "#00ADD8" },
   ],
-  "Experience With": [
+  experience_with: [
     { name: "Next.js", icon: <SiNextdotjs />, color: "hsl(var(--background))" },
     { name: "NestJS", icon: <SiNestjs />, color: "#E0234E" },
     {
@@ -62,7 +63,7 @@ const groupedSkills = {
       color: "#007ACC",
     },
   ],
-  Other: [
+  other: [
     { name: "Markdown", icon: <SiMarkdown />, color: "hsl(var(--background))" },
     { name: "Git", icon: <SiGit />, color: "#F05032" },
     { name: "pnpm", icon: <SiPnpm />, color: "#F77620" },
@@ -72,7 +73,7 @@ const groupedSkills = {
     { name: "AWS", icon: <FaAws />, color: "#FF9900" },
     { name: "Docker", icon: <SiDocker />, color: "#007ACC" },
   ],
-  Tools: [
+  tools: [
     { name: "VSCode/Cursor", icon: <VscVscode />, color: "#007ACC" },
     { name: "Zed", icon: <SiZedindustries />, color: "hsl(var(--background))" },
     { name: "Ghostty", icon: <FaGhost />, color: "hsl(var(--background))" },
@@ -80,24 +81,28 @@ const groupedSkills = {
     { name: "Figma", icon: <SiFigma />, color: "#F24E1E" },
     { name: "Obsidian", icon: <SiObsidian />, color: "#7C3AED" },
   ],
-  "Operating Systems": [
+  operating_systems: [
     { name: "Ubuntu", icon: <SiUbuntu />, color: "#E95420" },
     { name: "macOS", icon: <SiApple />, color: "hsl(var(--background))" },
   ],
-};
+} as const;
 
-const SkillSection: React.FC = () => {
+const SkillSection: React.FC = async () => {
+  const t = await getTranslations("skills");
+
   return (
     <section className="pt-12 max-w-5xl mx-auto">
-      <SectionTitle>skills.</SectionTitle>
+      <SectionTitle>{t("title")}</SectionTitle>
       <div className="space-y-4">
-        {Object.entries(groupedSkills).map(([category, items]) => (
+        {(
+          Object.keys(groupedSkills) as (keyof typeof groupedSkills)[]
+        ).map((category) => (
           <div key={category}>
             <h3 className="text-lg font-semibold text-neutral-700 dark:text-neutral-200">
-              {category}
+              {t(category)}
             </h3>
             <div className="flex flex-wrap gap-2">
-              {items.map((skill) => (
+              {groupedSkills[category].map((skill) => (
                 <div
                   key={skill.name}
                   className={cn(

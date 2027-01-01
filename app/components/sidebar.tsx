@@ -13,6 +13,7 @@ interface SidebarProps {
   onClose: () => void;
   navItems: Record<string, { name: string; href: string }>;
   activePath: string | null;
+  closeLabel: string;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -20,6 +21,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onClose,
   navItems,
   activePath,
+  closeLabel,
 }) => {
   const [mounted, setMounted] = useState(false);
 
@@ -46,7 +48,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end mb-4">
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={closeLabel}
+            onClick={onClose}
+          >
             <X className="h-5 w-5" />
           </Button>
         </div>

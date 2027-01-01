@@ -5,9 +5,9 @@ import { SectionTitle } from "@/components/section_title";
 
 import { getBlogPosts } from "./utils";
 
-export const metadata = {
-  title: "Blog",
-  description: "Read my blog.",
+export const generateMetadata = async () => {
+  const t = await getTranslations("meta");
+  return { title: t("blog_title"), description: t("blog_description") };
 };
 
 const BlogListPage: React.Page = async ({ params }) => {

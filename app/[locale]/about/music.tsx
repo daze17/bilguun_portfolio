@@ -1,10 +1,12 @@
+import { getTranslations } from "next-intl/server";
+
 import { SectionTitle } from "@/components/section_title";
 
-// TODO: add translations
-const SpotifySection: React.FC = () => {
+const SpotifySection: React.FC = async () => {
+  const t = await getTranslations("playlist");
   return (
     <>
-      <SectionTitle icon="/spotify.svg">playlist.</SectionTitle>
+      <SectionTitle icon="/spotify.svg">{t("title")}</SectionTitle>
       <iframe
         className="rounded-xl"
         src="https://open.spotify.com/embed/playlist/37i9dQZF1Epq3gkK8YBZ0p?utm_source=generator&theme=0"

@@ -2,6 +2,7 @@
 
 import { LanguagesIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Link, localeNames, usePathname } from "../../i18n/routing";
 import { Button } from "./ui/button";
@@ -15,11 +16,12 @@ import {
 export const LanguageSwitcher: React.FC = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const t = useTranslations("navbar");
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" aria-label={t("language_label")}>
           <LanguagesIcon className="h-[1.2rem] w-[1.2rem] stroke-2 scale-100" />
         </Button>
       </DropdownMenuTrigger>

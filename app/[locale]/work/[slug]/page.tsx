@@ -116,7 +116,7 @@ const WorkDetail: React.Page<{ slug: string }> = async ({ params }) => {
       <div className="section-panel !max-w-4xl px-4 py-6 md:!px-10 md:py-8">
         <div className="flex justify-between items-center mt-2 text-sm">
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt)}
+            {formatDate(post.metadata.publishedAt, false, locale)}
           </p>
         </div>
         <div

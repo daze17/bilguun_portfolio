@@ -20,7 +20,10 @@
         "company": "Upwork",
         "period": "alongside"
       }
-    }
+    },
+    "hobbies": "Outside of coding, I love traveling, hiking, experimenting in the kitchen, reading manga, watching anime and gaming.",
+    "photo_alt": "Portrait of Bilguun",
+    "hiking_alt": "Bilguun on a hike"
   },
   "contact_form": {
     "message_sent": "Message Sent!",
@@ -42,18 +45,48 @@
     "work": "work",
     "blog": "blog",
     "album": "album",
-    "contact": "contact"
+    "contact": "contact",
+    "menu_label": "Main menu",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "home_label": "Bilguun, home",
+    "github_label": "GitHub, @daze17",
+    "email_label": "Email me through the contact form",
+    "language_label": "Change language"
   },
   "home": {
-    "pre_title": "Hi. I'm",
+    "pre_title": "Hi. I'm ",
     "name": "Bilguun",
-    "slogan": "I thrive on"
+    "slogan_prefix": "I thrive on ",
+    "slogan_suffix": "",
+    "words": [
+      "crafting digital experiences",
+      "bridging design & code",
+      "building with purpose",
+      "transforming ideas"
+    ],
+    "ghosts": [
+      "something great",
+      "make the impossible possible",
+      "simple simple simple simple",
+      "bigger than myself",
+      "turning complex problems into",
+      "simple simple simple simple",
+      "a difference in the world",
+      "I want to create",
+      "something great",
+      "be a part of something bigger than myself",
+      "make a difference",
+      "make the impossible possible",
+      "in the world"
+    ]
   },
   "album": {
     "title": "album."
   },
   "blog": {
-    "title": "blog."
+    "title": "blog.",
+    "min_read": "{minutes} min read"
   },
   "contact": {
     "title": "contact.",
@@ -72,5 +105,37 @@
   "list": {
     "show_all": "show all",
     "show_less": "show less"
+  },
+  "skills": {
+    "title": "skills.",
+    "languages": "Languages",
+    "experience_with": "Experience With",
+    "other": "Other",
+    "tools": "Tools",
+    "operating_systems": "Operating Systems"
+  },
+  "playlist": {
+    "title": "playlist."
+  },
+  "footer": {
+    "built_by": "Built by Bilguun"
+  },
+  "not_found": {
+    "title": "404.",
+    "description": "The page you are looking for does not exist."
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "meta": {
+    "title": "Bilguun | Portfolio",
+    "description": "This is my portfolio.",
+    "work_title": "Work",
+    "work_description": "See my works.",
+    "blog_title": "Blog",
+    "blog_description": "Read my blog."
   }
 }

@@ -5,9 +5,9 @@ import { WorksCard } from "@/components/works_card";
 
 import { getWorkPosts } from "./utils";
 
-export const metadata = {
-  title: "Work",
-  description: "See my works.",
+export const generateMetadata = async () => {
+  const t = await getTranslations("meta");
+  return { title: t("work_title"), description: t("work_description") };
 };
 
 const WorksPage: React.Page = async ({ params }) => {

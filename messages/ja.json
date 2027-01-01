@@ -20,7 +20,10 @@
         "company": "Upwork",
         "period": "並行して"
       }
-    }
+    },
+    "hobbies": "コーディング以外では、旅行、ハイキング、料理の試作、漫画を読むこと、アニメ鑑賞、ゲームが好きです。",
+    "photo_alt": "Bilguunのポートレート",
+    "hiking_alt": "ハイキング中のBilguun"
   },
   "contact_form": {
     "message_sent": "送信しました！",
@@ -42,18 +45,48 @@
     "work": "実績",
     "blog": "ブログ",
     "album": "アルバム",
-    "contact": "お問い合わせ"
+    "contact": "お問い合わせ",
+    "menu_label": "メインメニュー",
+    "open_menu": "メニューを開く",
+    "close_menu": "メニューを閉じる",
+    "home_label": "Bilguun、ホーム",
+    "github_label": "GitHub、@daze17",
+    "email_label": "お問い合わせフォームからメールを送る",
+    "language_label": "言語を切り替え"
   },
   "home": {
-    "pre_title": "Hi. I'm",
-    "name": "Bilguun",
-    "slogan": "I thrive on"
+    "pre_title": "こんにちは、",
+    "name": "Bilguunです",
+    "slogan_prefix": "",
+    "slogan_suffix": "が好きです",
+    "words": [
+      "デジタル体験をつくること",
+      "デザインとコードをつなぐこと",
+      "目的を持ってつくること",
+      "アイデアを形にすること"
+    ],
+    "ghosts": [
+      "すごいものを",
+      "不可能を可能に",
+      "シンプル シンプル シンプル シンプル",
+      "自分より大きなもの",
+      "複雑な課題を",
+      "シンプル シンプル シンプル シンプル",
+      "世界に変化を",
+      "つくりたい",
+      "すごいものを",
+      "自分より大きな何かの一部に",
+      "変化を起こす",
+      "不可能を可能に",
+      "この世界で"
+    ]
   },
   "album": {
     "title": "アルバム。"
   },
   "blog": {
-    "title": "ブログ。"
+    "title": "ブログ。",
+    "min_read": "約{minutes}分で読めます"
   },
   "contact": {
     "title": "お問い合わせ。",
@@ -72,5 +105,37 @@
   "list": {
     "show_all": "すべて表示",
     "show_less": "閉じる"
+  },
+  "skills": {
+    "title": "スキル。",
+    "languages": "言語",
+    "experience_with": "経験のある技術",
+    "other": "その他",
+    "tools": "ツール",
+    "operating_systems": "OS"
+  },
+  "playlist": {
+    "title": "プレイリスト。"
+  },
+  "footer": {
+    "built_by": "制作：Bilguun"
+  },
+  "not_found": {
+    "title": "404.",
+    "description": "お探しのページは見つかりませんでした。"
+  },
+  "theme": {
+    "toggle": "テーマを切り替え",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "meta": {
+    "title": "Bilguun | ポートフォリオ",
+    "description": "私のポートフォリオです。",
+    "work_title": "実績",
+    "work_description": "これまでの実績をご覧ください。",
+    "blog_title": "ブログ",
+    "blog_description": "ブログをお読みください。"
   }
 }
