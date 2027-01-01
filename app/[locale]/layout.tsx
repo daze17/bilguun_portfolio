@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
-import { Special_Elite } from "next/font/google";
+import { PT_Mono, Special_Elite } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
@@ -23,6 +23,16 @@ const specialElite = Special_Elite({
   subsets: ["latin"],
   variable: "--font-special-elite",
   display: "swap",
+});
+
+// Special Elite has no Cyrillic letters, so Mongolian headings use PT Mono
+// (see global.css). Not preloaded: only the Mongolian pages need it.
+const ptMono = PT_Mono({
+  weight: "400",
+  subsets: ["cyrillic", "cyrillic-ext", "latin"],
+  variable: "--font-pt-mono",
+  display: "swap",
+  preload: false,
 });
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -70,6 +80,7 @@ const RootLayout: React.Layout = async ({ params, children }) => {
           GeistSans.variable,
           GeistMono.variable,
           specialElite.variable,
+          ptMono.variable,
           "antialiased mx-auto mt-0",
           "text-ink bg-primary dark:text-ink-dark dark:bg-primary-dark",
         )}

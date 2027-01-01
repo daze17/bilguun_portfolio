@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MenuIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -46,11 +46,7 @@ const Wordmark: React.FC<{ href: string; label: string }> = ({
 );
 
 // Ways to reach me, shown as icons next to the language and theme buttons.
-const ContactLinks: React.FC<{
-  contactHref: string;
-  githubLabel: string;
-  emailLabel: string;
-}> = ({ contactHref, githubLabel, emailLabel }) => (
+const ContactLinks: React.FC<{ githubLabel: string }> = ({ githubLabel }) => (
   <>
     <Button variant="ghost" size="icon" asChild>
       <a
@@ -61,11 +57,6 @@ const ContactLinks: React.FC<{
       >
         <FaGithub className="h-[1.2rem] w-[1.2rem]" />
       </a>
-    </Button>
-    <Button variant="ghost" size="icon" asChild>
-      <Link href={contactHref} aria-label={emailLabel}>
-        <Mail className="h-[1.2rem] w-[1.2rem]" />
-      </Link>
     </Button>
   </>
 );
@@ -154,11 +145,7 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
         <div className="flex items-center">
-          <ContactLinks
-            contactHref={href("/#contact")}
-            githubLabel={t("navbar.github_label")}
-            emailLabel={t("navbar.email_label")}
-          />
+          <ContactLinks githubLabel={t("navbar.github_label")} />
           <LanguageSwitcher />
           <DarkModeToggle />
         </div>
@@ -178,11 +165,7 @@ export const Navbar: React.FC = () => {
           <Wordmark href={href("/")} label={t("navbar.home_label")} />
         </div>
         <div className="flex items-center">
-          <ContactLinks
-            contactHref={href("/#contact")}
-            githubLabel={t("navbar.github_label")}
-            emailLabel={t("navbar.email_label")}
-          />
+          <ContactLinks githubLabel={t("navbar.github_label")} />
           <LanguageSwitcher />
           <DarkModeToggle />
         </div>

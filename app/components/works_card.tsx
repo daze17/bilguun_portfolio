@@ -17,7 +17,7 @@ export const WorksCard: React.FC<Props> = ({ post }) => {
 
   return (
     <Link href={`/work/${post.slug}`} className="group flex flex-col gap-3">
-      <div className="overflow-hidden rounded-md border border-[#cfcbdb] bg-[#f6f5f9] dark:border-[#2f3957] dark:bg-[#161c34]">
+      <div className="overflow-hidden rounded-md border border-[#cfcbdb] bg-[#f6f5f9] dark:border-[#2a2d38] dark:bg-[#181a21]">
         {post.metadata.image ? (
           <Image
             width={600}
@@ -42,7 +42,7 @@ export const WorksCard: React.FC<Props> = ({ post }) => {
             {stacks.map((stack) => (
               <li
                 key={stack}
-                className="rounded-full border border-[#cfcbdb] px-2 py-0.5 text-xs text-neutral-700 dark:border-[#2f3957] dark:text-neutral-300"
+                className="rounded-full border border-[#cfcbdb] px-2 py-0.5 text-xs text-neutral-700 dark:border-[#2a2d38] dark:text-neutral-300"
               >
                 {stack}
               </li>

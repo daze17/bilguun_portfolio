@@ -37,5 +37,6 @@ export function getWorkPosts(locale: string) {
     return [];
   }
 
-  return getMDXData(dir);
+  // `hidden: true` in a write-up's header keeps it off the site for now
+  return getMDXData(dir).filter((post) => post.metadata.hidden !== "true");
 }

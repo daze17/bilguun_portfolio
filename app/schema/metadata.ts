@@ -5,4 +5,6 @@ export type Metadata = {
   image?: string;
   stacks?: string;
   url?: string;
+  /** "true" keeps a write-up off the site without deleting it */
+  hidden?: string;
 };

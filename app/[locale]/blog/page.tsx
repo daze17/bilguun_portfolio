@@ -20,7 +20,7 @@ const BlogListPage: React.Page = async ({ params }) => {
   return (
     <section className="min-h-[calc(100dvh-210px)] antialiased max-w-4xl mx-4 lg:mx-auto lg:py-12">
       <SectionTitle>{t("blog.title")}</SectionTitle>
-      <div className="border-t border-[#cfcbdb] dark:border-[#2f3957]">
+      <div className="border-t border-[#cfcbdb] dark:border-[#2a2d38]">
         {allBlogs
           .sort((a, b) => {
             if (

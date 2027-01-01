@@ -28,16 +28,16 @@ const ContactContent: React.FC = async () => {
             rel="noopener noreferrer"
             className={cn(
               "group flex items-center gap-3 p-4 rounded-lg",
-              "border border-[#cfcbdb] dark:border-[#2f3957]",
-              "bg-[#f6f5f9] dark:bg-[#161c34]",
-              "hover:border-neutral-400 dark:hover:border-[#4a5780]",
-              "hover:bg-white dark:hover:bg-[#1c2442] transition-colors",
+              "border border-[#cfcbdb] dark:border-[#2a2d38]",
+              "bg-[#f6f5f9] dark:bg-[#181a21]",
+              "hover:border-neutral-400 dark:hover:border-[#454958]",
+              "hover:bg-white dark:hover:bg-[#1e2129] transition-colors",
             )}
           >
             <span
               className={cn(
                 "flex items-center justify-center w-10 h-10 rounded-md",
-                "bg-[#e8e7ee] dark:bg-[#0f1324]",
+                "bg-[#e8e7ee] dark:bg-[#0b0c10]",
                 "text-neutral-700 dark:text-neutral-300",
               )}
             >
@@ -57,16 +57,16 @@ const ContactContent: React.FC = async () => {
             href="#contact-form"
             className={cn(
               "group flex items-center gap-3 p-4 rounded-lg",
-              "border border-[#cfcbdb] dark:border-[#2f3957]",
-              "bg-[#f6f5f9] dark:bg-[#161c34]",
-              "hover:border-neutral-400 dark:hover:border-[#4a5780]",
-              "hover:bg-white dark:hover:bg-[#1c2442] transition-colors",
+              "border border-[#cfcbdb] dark:border-[#2a2d38]",
+              "bg-[#f6f5f9] dark:bg-[#181a21]",
+              "hover:border-neutral-400 dark:hover:border-[#454958]",
+              "hover:bg-white dark:hover:bg-[#1e2129] transition-colors",
             )}
           >
             <span
               className={cn(
                 "flex items-center justify-center w-10 h-10 rounded-md",
-                "bg-[#e8e7ee] dark:bg-[#0f1324]",
+                "bg-[#e8e7ee] dark:bg-[#0b0c10]",
                 "text-neutral-700 dark:text-neutral-300",
               )}
             >

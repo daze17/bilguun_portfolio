@@ -80,7 +80,7 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <Card className="bg-[#f6f5f9] border-[#cfcbdb] dark:bg-[#161c34] dark:border-[#2f3957]">
+    <Card className="bg-[#f6f5f9] border-[#cfcbdb] dark:bg-[#181a21] dark:border-[#2a2d38]">
       <CardContent className="pt-6">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -93,7 +93,7 @@ export const ContactForm: React.FC = () => {
                   <FormControl>
                     <Input
                       placeholder={t("name_placeholder")}
-                      className="bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0c1020] dark:border-[#2f3957]"
+                      className="bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0e0f14] dark:border-[#2a2d38]"
                       {...field}
                     />
                   </FormControl>
@@ -110,7 +110,7 @@ export const ContactForm: React.FC = () => {
                   <FormControl>
                     <Input
                       placeholder="your.email@example.com"
-                      className="bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0c1020] dark:border-[#2f3957]"
+                      className="bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0e0f14] dark:border-[#2a2d38]"
                       {...field}
                     />
                   </FormControl>
@@ -127,7 +127,7 @@ export const ContactForm: React.FC = () => {
                   <FormControl>
                     <Textarea
                       placeholder={t("message_placeholder")}
-                      className="resize-none bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0c1020] dark:border-[#2f3957]"
+                      className="resize-none bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0e0f14] dark:border-[#2a2d38]"
                       {...field}
                     />
                   </FormControl>

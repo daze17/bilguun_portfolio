@@ -12,7 +12,7 @@ type Props = {
 export const BlogRow: React.FC<Props> = ({ post, locale }) => (
   <Link
     href={`/blog/${post.slug}`}
-    className="group flex items-start gap-4 border-b border-[#cfcbdb] py-4 dark:border-[#2f3957]"
+    className="group flex items-start gap-4 border-b border-[#cfcbdb] py-4 dark:border-[#2a2d38]"
   >
     <div className="flex min-w-0 flex-1 flex-col md:flex-row md:gap-6">
       <p className="shrink-0 text-sm tabular-nums text-neutral-600 md:w-[150px] md:pt-0.5 dark:text-neutral-400">

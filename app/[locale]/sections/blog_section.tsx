@@ -20,7 +20,7 @@ const BlogSection: React.FC<{ locale: Locales }> = async ({ locale }) => {
       <SectionTitle>{t("blog.title")}</SectionTitle>
       <ExpandableList
         initial={4}
-        className="border-t border-[#cfcbdb] dark:border-[#2f3957]"
+        className="border-t border-[#cfcbdb] dark:border-[#2a2d38]"
         showAllLabel={t("list.show_all")}
         showLessLabel={t("list.show_less")}
         items={blogs.map((post) => (

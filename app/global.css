@@ -181,10 +181,10 @@ table {
 
 :root[class~="dark"] {
     --signal: #ff7f86;
-    --muted: #a3b2c8;
-    --ghost-1: #a9bcd6;
-    --ghost-2: #8197b4;
-    --ghost-3: #5f7396;
+    --muted: #a4a9b6;
+    --ghost-1: #b4b9c6;
+    --ghost-2: #8b90a0;
+    --ghost-3: #626778;
 }
 
 h1,
@@ -233,8 +233,8 @@ h2 {
 }
 
 :root[class~="dark"] .section-panel {
-    border-color: #2f3957;
-    background-color: #131830;
+    border-color: #2a2d38;
+    background-color: #14161c;
 }
 
 .ghost {
@@ -247,4 +247,17 @@ h2 {
     html {
         scroll-behavior: smooth;
     }
+}
+
+/* Mongolian: the heading font has no Cyrillic, which made headings fall back
+   to a thin system Courier. Use PT Mono for the whole heading instead, so
+   Cyrillic and Latin letters match. */
+html[lang="mn"] body {
+    --font-special-elite: var(--font-pt-mono);
+}
+
+html[lang="mn"] h1,
+html[lang="mn"] h2,
+html[lang="mn"] .font-display {
+    letter-spacing: -0.01em;
 }

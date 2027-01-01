@@ -19,7 +19,7 @@ const ExperienceSection: React.FC = async () => {
         {roles.map(({ key, from, to }) => (
           <li
             key={key}
-            className="flex flex-col md:flex-row md:gap-2 py-3 border-b border-neutral-300 dark:border-[#2f3957]"
+            className="flex flex-col md:flex-row md:gap-2 py-3 border-b border-neutral-300 dark:border-[#2a2d38]"
           >
             <p className="w-[200px] shrink-0 tabular-nums text-neutral-600 dark:text-neutral-400">
               {from === null
