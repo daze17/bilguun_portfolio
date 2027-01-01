@@ -1,0 +1,76 @@
+{
+  "about": {
+    "title": "自己紹介。",
+    "my_name": "ビルグーンと申します",
+    "me_description": "モンゴルで生まれ、高校では数学特進クラスで学びました。モンゴル国立大学で情報システムを専攻しました。テクノロジーへの興味は早く、中学生の頃に始まりました。現在はウランバートルを拠点とするフルスタック開発者として、複雑な課題をシンプルで使いやすい形にすることにやりがいを感じています。",
+    "more": "もっと。",
+    "experience": {
+      "title": "経歴。",
+      "present": "現在",
+      "gtn": {
+        "role": "フルスタック開発者",
+        "company": "GTN Mongolia"
+      },
+      "tab": {
+        "role": "ソフトウェア開発者",
+        "company": "Tab Solution"
+      },
+      "freelance": {
+        "role": "フリーランス開発者",
+        "company": "Upwork",
+        "period": "並行して"
+      }
+    }
+  },
+  "contact_form": {
+    "message_sent": "送信しました！",
+    "message_sent_description": "メッセージをありがとうございます。近日中にご連絡いたします。",
+    "message_send_error": "送信に失敗しました",
+    "message_send_error_description": "時間をおいてもう一度お試しください。",
+    "title": "お問い合わせ",
+    "description": "下のフォームからお気軽にご連絡ください。できるだけ早くお返事します。",
+    "name": "お名前",
+    "name_placeholder": "お名前",
+    "email": "メールアドレス",
+    "message": "メッセージ",
+    "message_placeholder": "メッセージをご記入ください…",
+    "send_message": "送信する"
+  },
+  "navbar": {
+    "home": "ホーム",
+    "about": "自己紹介",
+    "work": "実績",
+    "blog": "ブログ",
+    "album": "アルバム",
+    "contact": "お問い合わせ"
+  },
+  "home": {
+    "pre_title": "Hi. I'm",
+    "name": "Bilguun",
+    "slogan": "I thrive on"
+  },
+  "album": {
+    "title": "アルバム。"
+  },
+  "blog": {
+    "title": "ブログ。"
+  },
+  "contact": {
+    "title": "お問い合わせ。",
+    "github": "GitHub",
+    "email": "メール",
+    "email_hint": "フォームをご利用ください"
+  },
+  "work": {
+    "title": "実績。"
+  },
+  "validation": {
+    "atleast_2_characters": "お名前は2文字以上で入力してください。",
+    "invalid_email": "有効なメールアドレスを入力してください。",
+    "message_atleast_10_characters": "メッセージは10文字以上で入力してください。"
+  },
+  "list": {
+    "show_all": "すべて表示",
+    "show_less": "閉じる"
+  }
+}

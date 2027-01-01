@@ -12,8 +12,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#fcfcfc",
-        "primary-dark": "black",
+        primary: "#e8e7ee",
+        "primary-dark": "#0f1324",
+        ink: "#1a1524",
+        "ink-dark": "#e8edf6",
+        signal: "var(--signal)",
+        muted: "var(--muted)",
+      },
+      fontFamily: {
+        display: [
+          "var(--font-special-elite)",
+          "Courier New",
+          "ui-monospace",
+          "monospace",
+        ],
       },
     },
   },

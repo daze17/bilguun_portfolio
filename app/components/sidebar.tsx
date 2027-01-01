@@ -2,7 +2,6 @@
 
 import { X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/utils";
@@ -12,15 +11,16 @@ import { Button } from "./ui/button";
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
-  navItems: Record<string, { name: string }>;
+  navItems: Record<string, { name: string; href: string }>;
+  activePath: string | null;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   isOpen,
   onClose,
   navItems,
+  activePath,
 }) => {
-  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
 
   // Prevent hydration mismatch
@@ -51,15 +51,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </Button>
         </div>
         <nav className="flex flex-col space-y-4">
-          {Object.entries(navItems).map(([path, { name }]) => {
-            const isActive = pathname === path;
+          {Object.entries(navItems).map(([path, { name, href }]) => {
+            const isActive = path === activePath;
             return (
               <Link
                 key={path}
-                href={path}
+                href={href}
                 className={cn(
                   "transition-all hover:text-neutral-800 dark:hover:text-neutral-200 py-2",
-                  isActive && "font-semibold"
+                  isActive &&
+                    "underline decoration-signal decoration-2 underline-offset-[6px]"
                 )}
                 onClick={onClose}
               >

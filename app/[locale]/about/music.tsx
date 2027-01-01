@@ -1,22 +1,10 @@
-import Image from "next/image";
-
-import { cn } from "@/utils";
+import { SectionTitle } from "@/components/section_title";
 
 // TODO: add translations
 const SpotifySection: React.FC = () => {
   return (
     <>
-      <div className="flex justify-center gap-5 mt-52 mb-12">
-        <Image src="/spotify.svg" alt="crow" width={50} height={50} />
-        <h1
-          className={cn(
-            "text-3xl md:text-5xl",
-            "font-semibold tracking-tighter text-center",
-          )}
-        >
-          playlist.
-        </h1>
-      </div>
+      <SectionTitle icon="/spotify.svg">playlist.</SectionTitle>
       <iframe
         className="rounded-xl"
         src="https://open.spotify.com/embed/playlist/37i9dQZF1Epq3gkK8YBZ0p?utm_source=generator&theme=0"

@@ -90,7 +90,7 @@ html {
 }
 
 .prose h2 {
-    @apply text-xl font-medium tracking-tight mt-6 mb-2;
+    @apply text-2xl font-medium tracking-tight mt-10 mb-2;
 }
 
 .prose h3 {
@@ -106,11 +106,32 @@ html {
 }
 
 .prose ul {
-    @apply list-disc pl-6;
+    @apply list-disc pl-6 my-4;
 }
 
 .prose ol {
-    @apply list-decimal pl-6;
+    @apply list-decimal pl-6 my-4;
+}
+
+.prose li {
+    @apply my-2 pl-1 text-neutral-800 dark:text-neutral-200;
+}
+
+.prose table {
+    @apply my-6 text-sm;
+}
+
+.prose th,
+.prose td {
+    @apply px-3 py-2 text-left align-top border-b border-neutral-200 dark:border-neutral-800;
+}
+
+.prose th {
+    @apply font-medium text-neutral-900 dark:text-neutral-100;
+}
+
+.prose td {
+    @apply text-neutral-800 dark:text-neutral-200;
 }
 
 .prose> :first-child {
@@ -147,4 +168,83 @@ table {
 
 .title {
     text-wrap: balance;
+}
+
+/* ---- Redesign: palette, typewriter headings, page background ---- */
+:root {
+    --signal: #c9404e;
+    --muted: #5c5468;
+    --ghost-1: #6d6785;
+    --ghost-2: #918ba8;
+    --ghost-3: #b0abc4;
+}
+
+:root[class~="dark"] {
+    --signal: #ff7f86;
+    --muted: #a3b2c8;
+    --ghost-1: #a9bcd6;
+    --ghost-2: #8197b4;
+    --ghost-3: #5f7396;
+}
+
+h1,
+h2 {
+    font-family: var(--font-special-elite), "Courier New", ui-monospace, monospace;
+    /* Special Elite has one weight; don't let the browser fake a bold */
+    font-synthesis: none;
+}
+
+/* Article bodies keep the regular sans headings */
+.prose h1,
+.prose h2 {
+    font-family: inherit;
+    font-synthesis: initial;
+}
+
+.site-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/bg/light.jpg") 70% 50% / cover no-repeat;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+:root[class~="dark"] .site-bg {
+    background-image: url("/bg/dark.jpg");
+    opacity: 0.42;
+}
+
+.site-bg[data-home="true"] {
+    opacity: 1;
+}
+
+:root[class~="dark"] .site-bg[data-home="true"] {
+    opacity: 0.85;
+}
+
+/* Plain panel behind each home-page section and each article;
+   the picture shows around it */
+.section-panel {
+    @apply mx-2 my-6 max-w-5xl rounded-2xl border md:mx-auto md:px-6;
+    border-color: #dcd9e6;
+    background-color: #efeff2;
+}
+
+:root[class~="dark"] .section-panel {
+    border-color: #2f3957;
+    background-color: #131830;
+}
+
+.ghost {
+    position: absolute;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }

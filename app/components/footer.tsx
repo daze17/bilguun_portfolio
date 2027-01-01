@@ -1,13 +1,12 @@
-import Image from "next/image";
-
 import { cn } from "@/utils";
 
 import { ArrowIcon } from "./arrow_icon";
+import { AsciiArt } from "./ascii_art";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="mt-8 flex-col w-full max-w-4xl flex items-center lg:mx-auto">
-      <Image src="/jinx_doodle.svg" alt="jinx doodle" width={218} height={93} />
+    <footer className="mt-8 pb-6 flex-col w-full max-w-4xl flex items-center gap-2 lg:mx-auto">
+      <AsciiArt name="monitors" />
       <ul
         className={cn(
           "font-sm flex space-x-0 space-y-2 text-neutral-600",

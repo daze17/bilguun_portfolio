@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import readingDuration from "reading-duration";
 
 import { getBlogPosts } from "@/[locale]/blog/utils";
+import { CatScene } from "@/components/cat_scene";
 import { CustomMDX } from "@/components/mdx";
 
 // export const generateStaticParams = async () => {
@@ -90,7 +91,8 @@ const BlogDetail: React.Page<{ slug: string }> = async ({ params }) => {
           }),
         }}
       />
-      <div className="w-full bg-gradient-to-tl from-black via-zinc-900 to-black">
+      <div className="relative w-full overflow-hidden bg-gradient-to-tl from-black via-zinc-900 to-black">
+        <CatScene />
         <div className="container mx-auto relative isolate overflow-hidden py-24 sm:py-32">
           <div className="mx-auto max-w-7xl px-6 lg:px-8 text-center flex flex-col items-center">
             <div className="mx-auto max-w-2xl lg:mx-0">
@@ -107,7 +109,7 @@ const BlogDetail: React.Page<{ slug: string }> = async ({ params }) => {
           </div>
         </div>
       </div>
-      <div className="mx-4 max-w-4xl sm:mx-auto">
+      <div className="section-panel !max-w-4xl px-4 py-6 md:!px-10 md:py-8">
         <div className="flex justify-between items-center mt-2 text-sm">
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
             {formatDate(post.metadata.publishedAt)}

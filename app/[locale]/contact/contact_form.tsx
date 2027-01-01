@@ -80,7 +80,7 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <Card>
+    <Card className="bg-[#f6f5f9] border-[#cfcbdb] dark:bg-[#161c34] dark:border-[#2f3957]">
       <CardContent className="pt-6">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -91,7 +91,11 @@ export const ContactForm: React.FC = () => {
                 <FormItem>
                   <FormLabel>{t("name")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={t("name_placeholder")} {...field} />
+                    <Input
+                      placeholder={t("name_placeholder")}
+                      className="bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0c1020] dark:border-[#2f3957]"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -104,7 +108,11 @@ export const ContactForm: React.FC = () => {
                 <FormItem>
                   <FormLabel>{t("email")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="your.email@example.com" {...field} />
+                    <Input
+                      placeholder="your.email@example.com"
+                      className="bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0c1020] dark:border-[#2f3957]"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -119,7 +127,7 @@ export const ContactForm: React.FC = () => {
                   <FormControl>
                     <Textarea
                       placeholder={t("message_placeholder")}
-                      className="resize-none"
+                      className="resize-none bg-[#fdfcfe] border-[#cfcbdb] dark:bg-[#0c1020] dark:border-[#2f3957]"
                       {...field}
                     />
                   </FormControl>

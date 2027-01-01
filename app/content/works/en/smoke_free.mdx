@@ -1,0 +1,164 @@
+---
+title: "Smoke Free — helping a company's employees quit smoking, together"
+publishedAt: '2026-07-26'
+summary: "A quit-smoking platform built around a 56-day workplace competition, where prizes are earned through a real breath test instead of the honor system. A Flutter app, an admin panel, and two APIs — built in six weeks."
+stacks: NestJS, Next.js 16, Flutter, TypeScript, ts-rest, Drizzle ORM, PostgreSQL, Turborepo, AWS ECS, Redis,
+---
+
+## At a glance
+
+- **Client** — a Mongolian company running a quit-smoking competition among its own employees
+- **Format** — 56 days, teams by department, real prizes at the end
+- **The twist** — abstinence is verified by a carbon monoxide breath test, not a streak counter
+- **Built** — 4 deployable apps, 29 database tables, 151 API endpoints
+- **Timeline** — about six weeks, solo
+
+## Why not just use the honor system
+
+Almost every quit-smoking app runs on the honor system. You tap a button that says "I didn't smoke
+today," a number goes up, and a little flame appears next to it. Nobody knows whether it's true —
+not the app, and after a few weeks, sometimes not even you.
+
+That's perfectly fine for a personal habit tracker. It stops being fine the moment there's prize
+money involved.
+
+The research behind the 56 days is solid: staying smoke-free for 28 days makes you roughly five
+times more likely to quit for good, and cash incentives measurably improve the odds. But that
+research comes with a condition attached — incentives work best when the abstinence is **actually
+verified**.
+
+So we verify it. Participants blow into a carbon monoxide breath analyzer, and the reading — not the
+streak counter — is what unlocks the prizes.
+
+That one requirement is what turned a simple habit app into a platform with four separate pieces.
+
+## Four people, four different apps
+
+Once you take verification seriously, you discover you're not building one product. You're building
+for four different people who need completely different things.
+
+- **The employee** gets a phone app, in Mongolian, called Garhu — days lasted, money not spent on
+  cigarettes, cigarettes not smoked, plus a breathing exercise for cravings, a leaderboard, and a
+  catalogue of rewards to spend points on.
+- **The HR manager** at each company gets a web panel to run their own competition: set up
+  departments, add members, choose prizes, watch the standings.
+- **The breath test administrator** is a job that doesn't exist in any off-the-shelf app — a person
+  walking around an office with a CO analyzer, testing people and recording results. They needed
+  their own screen, built for doing one thing quickly and correctly.
+- **The platform administrator** — me and the client — needs to see everything, across every company.
+
+That's a Flutter app for iPhone and Android, a web dashboard, and two separate backend services
+powering them, all in one codebase.
+
+## The breath test is the whole design
+
+Here's the thing about making a machine the referee: a machine can be wrong, and you have to build
+for that from the start.
+
+**Calibration has to cover the moment of the test.** A CO analyzer drifts out of accuracy over time,
+so a reading doesn't count just because the device was calibrated at some point — it only counts if
+a valid calibration covers the exact moment that test was taken. If the calibration expired an hour
+before, the reading is inadmissible. The system tracks every device and every calibration, and
+checks the timing on every single test.
+
+**The cutoff is a policy, not a comparison operator.** Below a certain CO level you pass, above it
+you don't. The interesting question is what happens _exactly at_ the line — and when someone's prize
+depends on the answer, that's not a technical detail. So it's written down in one place, in plain
+terms (at-or-below passes), and tested, rather than buried in the code as a stray greater-than sign.
+
+**People will disagree with a machine.** Participants can file an **appeal** against a reading they
+believe is wrong. They can also be **excused** — someone on a business trip during test week isn't
+cheating. A rule enforced by software still needs a human way out; a competition where the
+computer's word is final and unchallengeable isn't one people trust.
+
+**There's a check at the other end too.** Before you can enroll, a test confirms you're genuinely a
+smoker — otherwise a program designed to help people quit becomes free prize money for people who
+never smoked.
+
+## The decisions I'd explain to a non-engineer
+
+**Two backends instead of one.** The employee app is used by anyone with a phone. The admin panel can
+see every company's data. I deliberately built these as two entirely separate services with separate
+keys, so a phone app's login credentials aren't merely _rejected_ by the admin system — they're
+unreadable by it. Two locked doors instead of one door with a good bouncer. It's more work to build
+and maintain, and it's the reason I can state plainly that a user can't reach admin data.
+
+**One shared rulebook.** Every piece of data that moves between the apps — every request, every
+response — is defined once, in a shared package that all four apps read from. When I add a field, the
+phone app, the web panel, and both backends either all agree about it or the code refuses to build.
+In a project with four surfaces and one developer, this isn't tidiness. It's the only reason the
+pieces never quietly drift apart.
+
+**Points work like a bank statement, not a balance.** Instead of storing "this user has 400 points"
+and editing that number, the system records every individual event — earned 20 for a check-in, spent
+150 on a reward, adjusted by an admin with a reason. The balance is the sum. Nothing is ever
+overwritten. When someone disputes their standing in a competition with real prizes — and someone
+always does — the answer is a complete history, not a shrug.
+
+**Logging in with a 6-digit PIN.** The client wanted the simplicity of a PIN rather than a password,
+which is a reasonable ask and a security problem if you leave it there. So it's surrounded: attempts
+are rate-limited, obvious PINs like `123456` are rejected, sessions expire quickly, and anyone who
+wants can switch on **Face ID or fingerprint** login instead. That last one stores no biometric data
+on our servers at all — your phone keeps the secret in its secure chip and simply proves it has it.
+
+**No account exists until it's real.** When you sign up, nothing is saved until you've proven the
+phone number or email is yours, via an SMS code or an email link. Most systems create the account
+first and verify later, which leaves the database slowly filling with half-finished ghosts. This one
+stays clean by construction.
+
+## Mongolian first, English second
+
+This is worth calling out because it's usually done backwards. The app wasn't built in English and
+translated afterwards — Mongolian Cyrillic is the primary language, with English as the secondary,
+and every currency figure is in MNT.
+
+Practically, that means no text is ever hard-coded anywhere in either the app or the admin panel, and
+no sentence is ever assembled by gluing translated fragments together. English tolerates that;
+Mongolian word order does not. It's a small discipline that's very difficult to retrofit and nearly
+free if you start with it.
+
+## Making it feel fast
+
+One detail I'm happy with. On most dashboards, the whole page waits for the slowest thing on it — one
+sluggish leaderboard query and you stare at a blank screen while everything else sits ready.
+
+Here, every card on a page loads independently. The layout appears instantly, and each panel fills in
+as its own data arrives, each with a placeholder shaped exactly like the content that's coming, so
+nothing jumps around. The page feels quick even when one corner of it isn't.
+
+## Shipped
+
+| App | Deployed to | Notes |
+| --- | --- | --- |
+| User API | AWS ECS Fargate | staging + production |
+| Admin API | AWS ECS Fargate | staging + production |
+| Reverse proxy | AWS ECS Fargate | one entry point |
+| Admin panel | Vercel | also hosts the mobile web build |
+| Mobile app | App Store / Play Store | 3 Android flavours |
+
+Both backends and the reverse proxy deploy automatically through **GitHub Actions**, with separate
+staging and production environments. The Android app builds in three flavours — production, staging
+and development — that can all sit on the same phone at once, which makes testing a release against
+real data considerably less nerve-wracking.
+
+## What I took away from it
+
+- **Build the rulebook first.** With four apps and one developer, a shared definition of the data
+  isn't a nice-to-have — it's the thing that made the timeline possible at all.
+- **Separate by trust, not by convenience.** Splitting the backends cost me duplicated work. It
+  bought a guarantee I can actually make out loud.
+- **The rules people will argue about deserve their own home.** Where the breath-test cutoff sits,
+  when a calibration expires, who counts as a smoker at enrollment — each of these is a decision
+  someone will eventually challenge. Scattered through the code, they're invisible. Pulled out,
+  named, and tested, they become something you can point at and defend.
+- **Design for disagreement.** Appeals, excusals, admin adjustments with a paper trail. The most
+  important thing I built into a competition judged by a machine was the ability for a human to say
+  "that's wrong" — and to be heard.
+
+## Built with
+
+- **Backend** — NestJS 11, Fastify, Drizzle ORM, PostgreSQL, Redis
+- **Web** — Next.js 16, React 19, Tailwind 4, shadcn/ui, next-intl
+- **Mobile** — Flutter, Riverpod
+- **Shared** — TypeScript, ts-rest, Zod, Turborepo, pnpm
+- **Infrastructure** — AWS ECS Fargate, S3, Vercel, Docker, GitHub Actions

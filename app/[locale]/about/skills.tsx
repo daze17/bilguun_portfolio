@@ -27,6 +27,7 @@ import {
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 
+import { SectionTitle } from "@/components/section_title";
 import { cn } from "@/utils";
 
 const groupedSkills = {
@@ -87,8 +88,8 @@ const groupedSkills = {
 
 const SkillSection: React.FC = () => {
   return (
-    <section className="py-16 max-w-5xl mx-auto">
-      <h2 className="text-3xl font-bold mb-4">🚀 Skills</h2>
+    <section className="pt-12 max-w-5xl mx-auto">
+      <SectionTitle>skills.</SectionTitle>
       <div className="space-y-4">
         {Object.entries(groupedSkills).map(([category, items]) => (
           <div key={category}>

@@ -2,8 +2,25 @@
   "about": {
     "title": "about me.",
     "my_name": "My name is Bilguun",
-    "me_description": "I was born in Mongolia and studied in a math-focused class during high school. I studied Information Systems at the National University of Mongolia. My interest in tech started early — back in middle school. Now, with almost 4 years of experience as a full-stack developer based in Ulaanbaatar, I enjoy turning complex problems into simple and easy-to-use solutions.",
-    "more": "more."
+    "me_description": "I was born in Mongolia and studied in a math-focused class during high school. I studied Information Systems at the National University of Mongolia. My interest in tech started early — back in middle school. Now I'm a full-stack developer based in Ulaanbaatar, and I enjoy turning complex problems into simple and easy-to-use solutions.",
+    "more": "more.",
+    "experience": {
+      "title": "experience.",
+      "present": "now",
+      "gtn": {
+        "role": "Full-stack Developer",
+        "company": "GTN Mongolia"
+      },
+      "tab": {
+        "role": "Software Developer",
+        "company": "Tab Solution"
+      },
+      "freelance": {
+        "role": "Freelance Developer",
+        "company": "Upwork",
+        "period": "alongside"
+      }
+    }
   },
   "contact_form": {
     "message_sent": "Message Sent!",
@@ -51,5 +68,9 @@
     "atleast_2_characters": "Name must be at least 2 characters.",
     "invalid_email": "Please enter a valid email address.",
     "message_atleast_10_characters": "Message must be at least 10 characters."
+  },
+  "list": {
+    "show_all": "show all",
+    "show_less": "show less"
   }
 }

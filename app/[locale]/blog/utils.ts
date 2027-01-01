@@ -26,9 +26,12 @@ function getMDXData(dir) {
 }
 
 export function getBlogPosts(locale: string) {
-  const dir = path.join(process.cwd(), "app", "content", "blogs", locale);
+  const root = path.join(process.cwd(), "app", "content", "blogs");
+  // A language without its own posts yet (e.g. Japanese) shows the English ones
+  const dir = fs.existsSync(path.join(root, locale))
+    ? path.join(root, locale)
+    : path.join(root, "en");
 
-  // Check if directory exists before trying to read it
   if (!fs.existsSync(dir)) {
     console.warn(`Directory not found: ${dir}`);
     return [];

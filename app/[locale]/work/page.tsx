@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { SectionTitle } from "@/components/section_title";
 import { WorksCard } from "@/components/works_card";
 
 import { getWorkPosts } from "./utils";
@@ -17,9 +18,7 @@ const WorksPage: React.Page = async ({ params }) => {
 
   return (
     <section className="min-h-[calc(100dvh-210px)] antialiased max-w-4xl mx-4 lg:mx-auto lg:py-12">
-      <h1 className="font-semibold text-2xl my-4 tracking-tighter">
-        {t("work.title")}
-      </h1>
+      <SectionTitle>{t("work.title")}</SectionTitle>
       <div className="grid gap-5 md:grid-cols-3 md:gap-10">
         {allWorks
           .sort((a, b) => {
